@@ -1,0 +1,372 @@
+/**
+ * PDF export — text values only (no input boxes).
+ * Page padding matches preview; one PDF sheet per .bcf-page.
+ */
+
+.bcf-pdf-sandbox,
+.bcf-pdf-sandbox .bcf-doc-wrap {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #fff !important;
+}
+
+.bcf-pdf-render .bcf-page {
+  width: 210mm !important;
+  max-width: 210mm !important;
+  min-width: 210mm !important;
+  margin: 0 !important;
+  padding: 9mm 10mm 8mm 12mm !important;
+  padding-top: 9mm !important;
+  box-sizing: border-box !important;
+  border: none !important;
+}
+
+.bcf-pdf-render .bcf-page + .bcf-page {
+  margin-top: 0 !important;
+}
+
+.bcf-pdf-render .bcf-page {
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/*
+ * Page 2: force desktop two-column layout (GU | EN).
+ * html2canvas windowWidth ≈ 794px triggers @media (max-width: 900px) otherwise.
+ */
+.bcf-pdf-render .bcf-page-2 .bcf-p2-layout {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+}
+
+/* Death form page 2: full-width bordered box (cols 11–17 + rows 18–21) */
+.bcf-pdf-render .bcf-page-death .bcf-p2-layout--death {
+  gap: 0 !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-death-p2-box {
+  width: 100% !important;
+  border: 1px solid #000 !important;
+  box-sizing: border-box !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-p2-layout--death .bcf-p2-columns {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border: none !important;
+  border-bottom: 1px solid #000 !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-p2-col {
+  padding: 0 !important;
+  font-size: 8.5pt !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-p2-col-banner {
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid #000 !important;
+  border-radius: 0 !important;
+  padding: 4px 6px !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-p2-field {
+  margin: 0 !important;
+  padding: 5px 7px 6px !important;
+  border-bottom: 1px solid #000 !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-p2-field:last-child {
+  border-bottom: none !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-p2-field-num {
+  font-size: 8.5pt !important;
+  margin-bottom: 3px !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-p2-field-body {
+  padding-left: 4px !important;
+  font-size: 8.5pt !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-death-p2-habits {
+  border: none !important;
+  padding: 0 !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-death-p2-bilingual-row {
+  border-bottom: 1px solid #000 !important;
+  padding: 5px 7px 6px !important;
+  gap: 0 !important;
+}
+
+.bcf-pdf-render .bcf-page-death .bcf-death-p2-bilingual-row .bcf-death-p2-bi-cell:first-child {
+  border-right: 1px solid #000 !important;
+}
+
+.bcf-pdf-render .bcf-death-p2-bilingual-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.bcf-pdf-render .bcf-death-p2-bi-cell {
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+.bcf-pdf-render .bcf-page-death-p1 {
+  padding: 8mm 10mm 7mm 11mm !important;
+  font-size: 9.5pt !important;
+}
+
+.bcf-pdf-render .bcf-page-death-p1 .bcf-section {
+  margin-bottom: 7px !important;
+}
+
+.bcf-pdf-render .bcf-page-death-p1 .bcf-declare {
+  padding: 6px 8px !important;
+  font-size: 7.5pt !important;
+}
+
+.bcf-pdf-render .bcf-page-2 .bcf-remarks-col {
+  width: 24mm !important;
+  min-width: 24mm !important;
+  max-width: 24mm !important;
+  flex: 0 0 24mm !important;
+  flex-shrink: 0 !important;
+}
+
+.bcf-pdf-render .bcf-page-2 .bcf-p2-columns {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  border: 1px solid #000 !important;
+}
+
+.bcf-pdf-render .bcf-page-2 .bcf-p2-col {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  display: block !important;
+}
+
+.bcf-pdf-render .bcf-page-2 .bcf-p2-col-gu {
+  border-right: 1px solid #000 !important;
+  border-bottom: none !important;
+}
+
+.bcf-pdf-render .bcf-page-2 .bcf-p2-pair-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.bcf-pdf-render .bcf-page-2 .bcf-p2-columns,
+.bcf-pdf-render .bcf-page-2 .bcf-p2-col,
+.bcf-pdf-render .bcf-page-2 .bcf-remarks-col,
+.bcf-pdf-render .bcf-page-2 .bcf-p2-field,
+.bcf-pdf-render .bcf-page-2 .bcf-p2-field-body,
+.bcf-pdf-render .bcf-page-2 .bcf-p2-footer,
+.bcf-pdf-render .bcf-page-2 .bcf-p2-sign {
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.bcf-pdf-text-mode .bcf-p2-field-body .bcf-row-field {
+  overflow: visible !important;
+  margin-bottom: 8px;
+}
+
+.bcf-pdf-render .bcf-lbl-gu,
+.bcf-pdf-render .bcf-chk-label.bcf-lbl-gu,
+.bcf-pdf-render .bcf-addr-gu-block,
+.bcf-pdf-render .bcf-p2-col-gu {
+  font-family: 'Noto Sans Gujarati', 'Nirmala UI', sans-serif !important;
+}
+
+/* Hide digit placeholders (D D / M M) — keep form structure */
+.bcf-pdf-text-mode .bcf-digi-hint {
+  display: none !important;
+}
+
+/* Filled values as clean text with official-style dotted underline */
+.bcf-pdf-text-mode .bcf-pdf-value {
+  display: inline-block;
+  vertical-align: middle;
+  font-family: Arial, Helvetica, 'Noto Sans Gujarati', 'Nirmala UI', sans-serif;
+  font-size: 11pt;
+  font-weight: 600;
+  color: #000;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  padding: 1px 6px 4px;
+  margin: 0 2px 0 0;
+  border-bottom: 1px dotted #333;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.bcf-pdf-text-mode .bcf-pdf-value--date,
+.bcf-pdf-text-mode .bcf-pdf-value--time {
+  min-width: 88px;
+  text-align: center;
+}
+
+.bcf-pdf-text-mode .bcf-pdf-value--aadhaar {
+  min-width: 132px;
+  letter-spacing: 0.12em;
+}
+
+.bcf-pdf-text-mode .bcf-pdf-value--mobile {
+  min-width: 100px;
+  letter-spacing: 0.08em;
+}
+
+/* Name / address / email fields: remove white box, keep underline + width */
+.bcf-pdf-text-mode .bcf-field-box.bcf-pdf-text-field {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px dotted #333 !important;
+  height: auto !important;
+  min-height: 22px;
+  padding: 1px 6px 4px !important;
+  box-sizing: border-box !important;
+  vertical-align: bottom !important;
+}
+
+.bcf-pdf-text-mode .bcf-field-box.bcf-pdf-text-empty {
+  min-height: 22px;
+}
+
+.bcf-pdf-text-mode .bcf-line-sm.bcf-pdf-text-field,
+.bcf-pdf-text-mode .bcf-line-sm.bcf-pdf-text-empty {
+  min-width: 58px;
+}
+
+.bcf-pdf-text-mode .bcf-line-md.bcf-pdf-text-field,
+.bcf-pdf-text-mode .bcf-line-md.bcf-pdf-text-empty {
+  min-width: 100px;
+}
+
+.bcf-pdf-text-mode .bcf-line-lg.bcf-pdf-text-field,
+.bcf-pdf-text-mode .bcf-line-lg.bcf-pdf-text-empty {
+  min-width: 150px;
+}
+
+.bcf-pdf-text-mode .bcf-line-fill.bcf-pdf-text-field,
+.bcf-pdf-text-mode .bcf-name-cell .bcf-field-box.bcf-pdf-text-field {
+  width: 100% !important;
+  display: block !important;
+}
+
+.bcf-pdf-text-mode .bcf-email-line.bcf-pdf-text-field {
+  min-width: 280px;
+}
+
+.bcf-pdf-text-mode .bcf-field-box__value {
+  display: block !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  white-space: nowrap !important;
+  font-weight: 600 !important;
+  color: #000 !important;
+}
+
+.bcf-pdf-text-mode .bcf-field-box--multiline .bcf-field-box__value {
+  white-space: pre-wrap !important;
+}
+
+/* Checkboxes: keep option layout, show tick as text (no square) */
+.bcf-pdf-text-mode .bcf-chk-box {
+  display: none !important;
+}
+
+.bcf-pdf-text-mode .bcf-pdf-chk-mark {
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.bcf-pdf-text-mode .bcf-pdf-chk-on .bcf-chk-label {
+  font-weight: 600;
+}
+
+.bcf-pdf-text-mode .bcf-digi-wrap,
+.bcf-pdf-text-mode .bcf-date-time-row {
+  vertical-align: middle;
+}
+
+/* Full content width — banner, rules, and field lines span the page */
+.bcf-pdf-text-mode .bcf-p1-header,
+.bcf-pdf-text-mode .bcf-title-block,
+.bcf-pdf-text-mode .bcf-banner,
+.bcf-pdf-text-mode .bcf-ref-row,
+.bcf-pdf-text-mode .bcf-section,
+.bcf-pdf-text-mode .bcf-sec-body,
+.bcf-pdf-text-mode .bcf-declare {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bcf-pdf-text-mode .bcf-banner {
+  display: block;
+}
+
+.bcf-pdf-text-mode .bcf-addr-line {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.bcf-pdf-text-mode .bcf-addr-line .bcf-field-pair {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bcf-pdf-text-mode .bcf-addr-line .bcf-field-pair .bcf-field-box {
+  flex: 1 1 auto;
+  width: 100% !important;
+  min-width: 48px !important;
+}
+
+.bcf-pdf-text-mode .bcf-row {
+  width: 100%;
+}
+
+.bcf-pdf-text-mode .bcf-row .bcf-email-line.bcf-pdf-text-field {
+  flex: 1 1 100%;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+}
+
+.bcf-pdf-text-mode .bcf-row:has(.bcf-email-line) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.bcf-pdf-text-mode .bcf-row:has(.bcf-email-line) .bcf-lbl {
+  flex: 0 0 auto;
+}
+
+.bcf-pdf-text-mode .bcf-field-pair .bcf-field-box.bcf-line-md,
+.bcf-pdf-text-mode .bcf-field-pair .bcf-field-box.bcf-line-sm,
+.bcf-pdf-text-mode .bcf-field-pair .bcf-field-box.bcf-line-lg {
+  width: 100% !important;
+  max-width: 100% !important;
+}

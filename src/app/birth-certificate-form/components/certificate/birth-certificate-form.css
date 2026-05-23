@@ -1,0 +1,586 @@
+/* Gujarat Form No. 1 — Birth Report (readable government layout) */
+
+@import '@fontsource/noto-sans-gujarati/400.css';
+@import '@fontsource/noto-sans-gujarati/600.css';
+@import '@fontsource/noto-sans-gujarati/700.css';
+@import './birth-certificate-filled.css';
+
+.bcf-doc {
+  --bcf-base: 10pt;
+  --bcf-sm: 9pt;
+  --bcf-xs: 8.5pt;
+  --bcf-lg: 11pt;
+  --bcf-title: 16pt;
+  --bcf-line-h: 1.4;
+  --bcf-gap-row: 5px;
+  --bcf-gap-field: 12px;
+  --bcf-gap-section: 11px;
+  --bcf-pad-page: 9mm 10mm 8mm 12mm;
+
+  font-family: Arial, Helvetica, 'Noto Sans Gujarati', 'Nirmala UI', sans-serif;
+  color: #000;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bcf-page {
+  width: 210mm;
+  min-height: auto;
+  max-width: 210mm;
+  margin: 0 auto 16px;
+  padding: var(--bcf-pad-page);
+  box-sizing: border-box;
+  border: 1px solid #999;
+  position: relative;
+  font-size: var(--bcf-base);
+  line-height: var(--bcf-line-h);
+}
+
+.bcf-page-2 {
+  page-break-before: always;
+}
+
+/* ── Page 1 header ── */
+.bcf-p1-header {
+  margin-bottom: 8px;
+}
+
+.bcf-form-no {
+  font-size: var(--bcf-lg);
+  font-weight: 700;
+}
+
+.bcf-attach-note {
+  font-size: var(--bcf-sm);
+  margin: 3px 0;
+}
+
+.bcf-mandatory-note {
+  font-size: var(--bcf-sm);
+  text-align: right;
+}
+
+.bcf-title-block {
+  text-align: center;
+  border-bottom: 2px solid #000;
+  padding: 5px 0 6px;
+  margin: 6px 0 8px;
+}
+
+.bcf-title-main {
+  font-size: var(--bcf-title);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+}
+
+.bcf-title-sub {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--bcf-base);
+  margin-top: 4px;
+}
+
+.bcf-form-no-inline {
+  font-weight: 700;
+}
+
+.bcf-ref-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 8px;
+  font-size: var(--bcf-sm);
+}
+
+.bcf-ref-line {
+  border-bottom: 1px dotted #222;
+  min-width: 140px;
+  text-align: center;
+  padding: 2px 8px 3px;
+}
+
+.bcf-banner {
+  background: #d9d9d9;
+  border: 1px solid #000;
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--bcf-lg);
+  padding: 5px 8px;
+  margin-bottom: var(--bcf-gap-section);
+}
+
+/* ── Sections ── */
+.bcf-section {
+  margin-bottom: var(--bcf-gap-section);
+}
+
+.bcf-sec-head {
+  font-weight: 700;
+  font-size: var(--bcf-lg);
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+
+.bcf-sec-head-num {
+  margin-right: 5px;
+}
+
+.bcf-sec-sub {
+  font-size: var(--bcf-sm);
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 5px;
+  line-height: 1.35;
+}
+
+.bcf-sec-body {
+  padding-left: 16px;
+}
+
+.bcf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bcf-gap-row) var(--bcf-gap-field);
+  margin-bottom: 5px;
+}
+
+.bcf-row > .bcf-lbl,
+.bcf-row > .bcf-digi,
+.bcf-row > .bcf-digi-wrap,
+.bcf-row > .bcf-field-box,
+.bcf-row > .bcf-field-pair,
+.bcf-row > .bcf-email-line {
+  vertical-align: middle;
+}
+
+.bcf-lbl {
+  white-space: nowrap;
+  font-size: var(--bcf-sm);
+}
+
+.bcf-lbl-gu {
+  font-weight: 600;
+  font-family: 'Noto Sans Gujarati', 'Nirmala UI', sans-serif;
+}
+
+/* Filled values: see birth-certificate-filled.css */
+
+.bcf-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 18px;
+  margin: 5px 0 8px;
+}
+
+.bcf-name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bcf-name-cell .bcf-field-box {
+  width: 100%;
+  max-width: 100%;
+}
+
+.bcf-name-lbl {
+  font-size: var(--bcf-sm);
+  font-weight: 600;
+  color: #111;
+}
+
+.bcf-addr-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 14px;
+  margin-bottom: 5px;
+  width: 100%;
+}
+
+.bcf-addr-gu-block {
+  margin-bottom: 6px;
+}
+
+.bcf-addr-en-title {
+  font-size: var(--bcf-sm);
+  font-weight: 700;
+  margin: 6px 0 4px;
+  color: #111;
+}
+
+.bcf-addr-en-block {
+  font-size: var(--bcf-sm);
+  color: #111;
+  line-height: 1.35;
+}
+
+.bcf-addr-en-block .bcf-row {
+  margin-bottom: 6px;
+}
+
+.bcf-chk-group {
+  margin-bottom: 4px;
+}
+
+.bcf-chk {
+  margin-right: 0;
+  margin-bottom: 0;
+  font-size: var(--bcf-sm);
+}
+
+.bcf-digi-sep {
+  font-size: var(--bcf-sm);
+  padding: 0 2px;
+}
+
+.bcf-note {
+  font-size: var(--bcf-xs);
+  font-style: italic;
+  color: #222;
+  margin: 5px 0 6px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+.bcf-note-en {
+  font-size: var(--bcf-xs);
+  font-style: italic;
+  color: #333;
+  margin: 4px 0 7px;
+  line-height: 1.4;
+}
+
+.bcf-declare {
+  border: 1px solid #000;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: var(--bcf-xs);
+  line-height: 1.45;
+}
+
+.bcf-declare-gu {
+  font-family: 'Noto Sans Gujarati', 'Nirmala UI', sans-serif;
+  margin-bottom: 6px;
+}
+
+.bcf-declare-en-title {
+  font-weight: 700;
+  font-size: var(--bcf-sm);
+  margin-bottom: 4px;
+}
+
+.bcf-sign-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 12px;
+  gap: 16px;
+}
+
+.bcf-sign-box {
+  border-bottom: 1px solid #000;
+  height: 28px;
+  width: 160px;
+}
+
+.bcf-sign-lbl {
+  font-size: var(--bcf-xs);
+  text-align: center;
+  margin-top: 4px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ── Page 2 ── */
+.bcf-p2-layout {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  min-height: auto;
+}
+
+.bcf-remarks-col {
+  width: 24mm;
+  flex-shrink: 0;
+  border: 1px solid #000;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--bcf-xs);
+  padding: 5px;
+  line-height: 1.35;
+}
+
+.bcf-remarks-title {
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 1px solid #000;
+  padding-bottom: 4px;
+  margin-bottom: 5px;
+  font-size: var(--bcf-sm);
+  line-height: 1.3;
+}
+
+.bcf-remarks-body {
+  flex: 1;
+  font-size: var(--bcf-xs);
+  line-height: 1.4;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+}
+
+/* .bcf-remarks-val — see birth-certificate-filled.css */
+
+.bcf-remarks-sign-note {
+  font-size: 6.5pt;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 0.5px solid #ccc;
+  line-height: 1.35;
+}
+
+.bcf-p2-columns {
+  flex: 1;
+  display: flex;
+  gap: 0;
+  min-width: 0;
+  border: 1px solid #000;
+}
+
+.bcf-p2-col {
+  flex: 1;
+  padding: 6px 7px;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: var(--bcf-sm);
+  line-height: 1.35;
+}
+
+.bcf-p2-col-gu {
+  border-right: 1px solid #000;
+  font-family: 'Noto Sans Gujarati', 'Nirmala UI', sans-serif;
+}
+
+.bcf-p2-col-en {
+  font-size: var(--bcf-sm);
+}
+
+.bcf-p2-col-banner {
+  background: #d9d9d9;
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--bcf-base);
+  padding: 5px 6px;
+  margin-bottom: 8px;
+  border: 1px solid #000;
+}
+
+.bcf-p2-field {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid #ccc;
+}
+
+.bcf-p2-field:last-child {
+  border-bottom: none;
+}
+
+.bcf-p2-field-num {
+  font-weight: 700;
+  font-size: var(--bcf-base);
+  margin-bottom: 5px;
+  line-height: 1.35;
+}
+
+.bcf-p2-field-body {
+  padding-left: 6px;
+  font-size: var(--bcf-sm);
+}
+
+.bcf-p2-field-body .bcf-row {
+  margin-bottom: 6px;
+}
+
+.bcf-p2-pair-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bcf-p2-pair-item {
+  border-bottom: 0.5px solid #ddd;
+  padding-bottom: 8px;
+}
+
+.bcf-p2-pair-item .bcf-p2-field-num {
+  margin-bottom: 4px;
+}
+
+.bcf-list-chk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bcf-p2-footer {
+  font-size: var(--bcf-xs);
+  font-style: italic;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #999;
+  line-height: 1.4;
+}
+
+.bcf-p2-sign {
+  margin-top: 14px;
+}
+
+@media screen {
+  .bcf-doc-wrap {
+    overflow-x: auto;
+    padding: 12px 8px 16px;
+    background: #e8e8e8;
+  }
+}
+
+/* Preview: desktop / tablet / mobile */
+.birth-cert-preview-wrap .birth-cert-document-host {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* WYSIWYG: preview uses same 210mm page width as PDF export */
+.birth-cert-preview-wrap .bcf-doc-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.birth-cert-preview-wrap .bcf-page {
+  width: 210mm;
+  max-width: 210mm;
+  min-width: 210mm;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .birth-cert-preview-wrap .bcf-page {
+    width: 210mm;
+    max-width: min(210mm, 100%);
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .bcf-name-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .bcf-p2-layout {
+    flex-direction: column;
+  }
+
+  .bcf-remarks-col {
+    width: 100%;
+    min-height: 80px;
+  }
+
+  .bcf-p2-columns {
+    flex-direction: column;
+  }
+
+  .bcf-p2-col-gu {
+    border-right: none;
+    border-bottom: 1px solid #000;
+  }
+
+  .bcf-p2-pair-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .bcf-doc {
+    --bcf-fill-size: 9.5pt;
+    --bcf-field-height: 17px;
+    --bcf-digi-box: 13px;
+  }
+
+  .bcf-sec-body {
+    padding-left: 8px;
+  }
+
+  .bcf-addr-line {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bcf-field-pair {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .bcf-field-pair .bcf-field-box {
+    flex: 1;
+    min-width: 0 !important;
+  }
+}
+
+/* While exporting: pin visible certificate on top of screen */
+body.bcf-pdf-exporting {
+  overflow: hidden !important;
+}
+
+body.bcf-pdf-exporting [role='dialog'] {
+  visibility: hidden;
+}
+
+.bcf-pdf-exporting.bcf-doc,
+#birth-certificate-doc.bcf-pdf-exporting {
+  visibility: visible !important;
+}
+
+.bcf-pdf-exporting .bcf-page {
+  min-height: auto !important;
+  height: auto !important;
+  margin-bottom: 0 !important;
+  border: none !important;
+}
+
+.birth-cert-preview-wrap .birth-cert-document-host {
+  overflow: visible;
+}
+
+.birth-cert-preview-wrap .bcf-doc-wrap {
+  overflow: visible;
+}
+
+@media print {
+  .bcf-page {
+    border: none;
+    margin: 0;
+    page-break-after: always;
+    font-size: 9pt;
+    min-height: unset !important;
+    height: auto !important;
+  }
+
+  .bcf-page:last-child {
+    page-break-after: auto;
+  }
+
+  .bcf-doc-wrap {
+    background: #fff;
+    padding: 0;
+  }
+}

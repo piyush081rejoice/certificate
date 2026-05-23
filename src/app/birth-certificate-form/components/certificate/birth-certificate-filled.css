@@ -1,0 +1,425 @@
+/**
+ * Filled values — layout optimized for browser + html2canvas (no nested flex in cells).
+ */
+
+.bcf-doc,
+.bcf-pdf-render.bcf-doc,
+.bcf-pdf-render .bcf-doc {
+  --bcf-fill-font: Arial, Helvetica, 'Noto Sans Gujarati', 'Nirmala UI', sans-serif;
+  --bcf-fill-size: 11pt;
+  --bcf-fill-weight: 600;
+  --bcf-fill-color: #000;
+  --bcf-fill-line-height: 1.35;
+  --bcf-field-height: 24px;
+  --bcf-field-height-multi: 46px;
+  --bcf-fill-pad-x: 6px;
+  --bcf-fill-pad-bottom: 4px;
+  --bcf-fill-pad-y: 4px;
+  --bcf-line-border: 1px dotted #333;
+  --bcf-digi-box: 16px;
+  --bcf-digi-font: 11px;
+  --bcf-digi-weight: 600;
+  --bcf-pair-gap: 8px;
+  --bcf-label-gap: 6px;
+}
+
+.bcf-doc .bcf-fill-text,
+.bcf-pdf-render .bcf-fill-text {
+  font-family: var(--bcf-fill-font);
+  font-size: var(--bcf-fill-size);
+  font-weight: var(--bcf-fill-weight);
+  color: var(--bcf-fill-color);
+  line-height: var(--bcf-fill-line-height);
+}
+
+/* Underline field — static flow (html2canvas-safe) */
+.bcf-doc .bcf-field-box,
+.bcf-pdf-render .bcf-field-box {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 0;
+  height: var(--bcf-field-height);
+  padding: 0 var(--bcf-fill-pad-x) var(--bcf-fill-pad-bottom);
+  background: #fff;
+  border-bottom: var(--bcf-line-border);
+  overflow: visible;
+}
+
+.bcf-doc .bcf-field-box--multiline,
+.bcf-pdf-render .bcf-field-box--multiline {
+  height: var(--bcf-field-height-multi);
+  vertical-align: top;
+  padding-top: var(--bcf-fill-pad-y);
+}
+
+.bcf-doc .bcf-field-box__value,
+.bcf-pdf-render .bcf-field-box__value {
+  display: block;
+  position: static;
+  transform: none;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1px 0 0;
+  margin: 0;
+  line-height: var(--bcf-fill-line-height);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  box-sizing: border-box;
+}
+
+/* Short values (PIN, ward): grow horizontally, stay on one line */
+.bcf-doc .bcf-field-box.bcf-line-filled.bcf-line-sm,
+.bcf-pdf-render .bcf-field-box.bcf-line-filled.bcf-line-sm {
+  width: auto;
+  min-width: 58px;
+  max-width: 100%;
+}
+
+.bcf-doc .bcf-field-box.bcf-line-filled.bcf-line-sm .bcf-field-box__value,
+.bcf-pdf-render .bcf-field-box.bcf-line-filled.bcf-line-sm .bcf-field-box__value {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: unset;
+  max-width: none;
+}
+
+/* Long values: wrap inside the field slot (no overlap) */
+.bcf-doc .bcf-field-box.bcf-line-wrap,
+.bcf-pdf-render .bcf-field-box.bcf-line-wrap {
+  height: auto;
+  min-height: var(--bcf-field-height);
+  width: 100%;
+  max-width: 100%;
+  vertical-align: top;
+  padding-top: var(--bcf-fill-pad-y);
+  overflow: hidden;
+}
+
+.bcf-doc .bcf-field-box.bcf-line-wrap .bcf-field-box__value,
+.bcf-pdf-render .bcf-field-box.bcf-line-wrap .bcf-field-box__value {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: unset;
+  max-width: 100%;
+}
+
+.bcf-doc .bcf-field-box.bcf-line-filled.bcf-line-fill,
+.bcf-pdf-render .bcf-field-box.bcf-line-filled.bcf-line-fill {
+  width: 100%;
+  max-width: 100%;
+}
+
+.bcf-doc .bcf-field-box.bcf-line-filled.bcf-line-fill .bcf-field-box__value,
+.bcf-pdf-render .bcf-field-box.bcf-line-filled.bcf-line-fill .bcf-field-box__value {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+/* Address / multi-field rows: each label+value gets flexible space */
+.bcf-doc .bcf-addr-line .bcf-field-pair,
+.bcf-pdf-render .bcf-addr-line .bcf-field-pair {
+  flex: 1 1 150px;
+  min-width: 0;
+  max-width: 100%;
+  align-items: flex-start;
+}
+
+.bcf-doc .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-sm,
+.bcf-pdf-render .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-sm {
+  flex: 0 1 auto;
+  width: auto;
+}
+
+.bcf-doc .bcf-addr-line .bcf-field-pair .bcf-field-box:not(.bcf-line-sm),
+.bcf-pdf-render .bcf-addr-line .bcf-field-pair .bcf-field-box:not(.bcf-line-sm) {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+.bcf-doc .bcf-row .bcf-field-pair,
+.bcf-pdf-render .bcf-row .bcf-field-pair {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+  align-items: flex-start;
+}
+
+.bcf-doc .bcf-row-field .bcf-field-pair,
+.bcf-pdf-render .bcf-row-field .bcf-field-pair {
+  flex: 1 1 120px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bcf-doc .bcf-field-box--multiline .bcf-field-box__value,
+.bcf-pdf-render .bcf-field-box--multiline .bcf-field-box__value {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: visible;
+  text-overflow: unset;
+  line-height: 1.35;
+}
+
+.bcf-doc .bcf-field-box:not(.bcf-line-filled) .bcf-field-box__value,
+.bcf-pdf-render .bcf-field-box:not(.bcf-line-filled) .bcf-field-box__value {
+  font-weight: 400;
+  color: transparent;
+}
+
+.bcf-doc .bcf-line-sm,
+.bcf-pdf-render .bcf-line-sm {
+  width: 58px;
+}
+
+.bcf-doc .bcf-line-md,
+.bcf-pdf-render .bcf-line-md {
+  width: 100px;
+}
+
+.bcf-doc .bcf-line-lg,
+.bcf-pdf-render .bcf-line-lg {
+  width: 150px;
+}
+
+.bcf-doc .bcf-line-fill,
+.bcf-pdf-render .bcf-line-fill {
+  width: 100%;
+}
+
+.bcf-doc .bcf-field-pair,
+.bcf-pdf-render .bcf-field-pair {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--bcf-pair-gap);
+  flex-shrink: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.bcf-doc .bcf-field-pair__label,
+.bcf-pdf-render .bcf-field-pair__label {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: flex-end;
+  padding-right: var(--bcf-label-gap);
+  padding-bottom: var(--bcf-fill-pad-bottom);
+  line-height: var(--bcf-fill-line-height);
+}
+
+.bcf-doc .bcf-field-pair .bcf-field-box,
+.bcf-pdf-render .bcf-field-pair .bcf-field-box {
+  flex: 0 1 auto;
+}
+
+.bcf-doc .bcf-field-pair .bcf-field-box--multiline,
+.bcf-pdf-render .bcf-field-pair .bcf-field-box--multiline {
+  min-width: 100px;
+  max-width: 100%;
+  width: 100%;
+}
+
+.bcf-doc .bcf-date-time-row,
+.bcf-pdf-render .bcf-date-time-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+/* Digit boxes — single span per cell, line-height centering */
+.bcf-doc .bcf-digi-wrap,
+.bcf-pdf-render .bcf-digi-wrap {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: var(--bcf-digi-box);
+  white-space: nowrap;
+}
+
+.bcf-doc .bcf-digi-wrap--time,
+.bcf-pdf-render .bcf-digi-wrap--time {
+  white-space: normal;
+}
+
+.bcf-doc .bcf-digi,
+.bcf-pdf-render .bcf-digi {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: var(--bcf-digi-box);
+  white-space: nowrap;
+}
+
+.bcf-doc .bcf-digi-cell,
+.bcf-pdf-render .bcf-digi-cell {
+  display: inline-block;
+  width: var(--bcf-digi-box);
+  height: var(--bcf-digi-box);
+  min-width: var(--bcf-digi-box);
+  min-height: var(--bcf-digi-box);
+  margin: 0 2px 0 0;
+  padding: 0;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--bcf-digi-font);
+  font-weight: 400;
+  color: #333;
+  line-height: var(--bcf-digi-box);
+  text-align: center;
+  vertical-align: middle;
+  overflow: hidden;
+  position: static;
+}
+
+.bcf-doc .bcf-digi-cell:last-child,
+.bcf-pdf-render .bcf-digi-cell:last-child {
+  margin-right: 0;
+}
+
+.bcf-doc .bcf-digi-filled,
+.bcf-pdf-render .bcf-digi-filled {
+  font-weight: var(--bcf-digi-weight);
+  color: var(--bcf-fill-color);
+}
+
+.bcf-doc .bcf-digi-hint,
+.bcf-pdf-render .bcf-digi-hint {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 8.5pt;
+  letter-spacing: 0.3px;
+  color: #444;
+  line-height: 1.2;
+  margin-right: 2px;
+}
+
+.bcf-doc .bcf-digi-sep,
+.bcf-pdf-render .bcf-digi-sep {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 9pt;
+  line-height: var(--bcf-digi-box);
+  padding: 0 3px;
+}
+
+.bcf-doc .bcf-row .bcf-digi,
+.bcf-pdf-render .bcf-row .bcf-digi,
+.bcf-doc .bcf-row .bcf-digi-wrap,
+.bcf-pdf-render .bcf-row .bcf-digi-wrap {
+  vertical-align: middle;
+}
+
+/* Checkbox groups */
+.bcf-doc .bcf-chk-group,
+.bcf-pdf-render .bcf-chk-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 4px;
+}
+
+.bcf-doc .bcf-chk-group--inline,
+.bcf-pdf-render .bcf-chk-group--inline {
+  display: inline-flex;
+  margin-bottom: 0;
+  gap: 8px 12px;
+}
+
+.bcf-doc .bcf-chk,
+.bcf-pdf-render .bcf-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 100%;
+  margin-right: 0;
+}
+
+.bcf-doc .bcf-chk-box,
+.bcf-pdf-render .bcf-chk-box {
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  min-height: 13px;
+  border: 1px solid #000;
+  display: inline-block;
+  text-align: center;
+  line-height: 11px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  background: #fff;
+  color: #000;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.bcf-doc .bcf-chk-label,
+.bcf-pdf-render .bcf-chk-label {
+  line-height: 1.3;
+  font-size: 9.5pt;
+  white-space: normal;
+}
+
+.bcf-doc .bcf-email-line,
+.bcf-pdf-render .bcf-email-line {
+  min-width: 300px;
+}
+
+.bcf-doc .bcf-ref-line,
+.bcf-pdf-render .bcf-ref-line {
+  display: inline-block;
+  font-family: var(--bcf-fill-font);
+  font-size: var(--bcf-fill-size);
+  font-weight: var(--bcf-fill-weight);
+  color: var(--bcf-fill-color);
+  line-height: var(--bcf-fill-line-height);
+  padding: 2px 8px 4px;
+  vertical-align: bottom;
+}
+
+.bcf-doc .bcf-remarks-val,
+.bcf-pdf-render .bcf-remarks-val {
+  font-family: var(--bcf-fill-font);
+  font-size: var(--bcf-fill-size);
+  font-weight: var(--bcf-fill-weight);
+  color: var(--bcf-fill-color);
+  line-height: 1.35;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 48px;
+  margin-top: 8px;
+}
+
+.bcf-doc .bcf-row-field,
+.bcf-pdf-render .bcf-row-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.bcf-pdf-debug .bcf-field-box {
+  outline: 1px dashed rgba(220, 38, 38, 0.5);
+  outline-offset: -1px;
+}
+
+.bcf-pdf-debug .bcf-digi-cell {
+  outline: 1px dashed rgba(37, 99, 235, 0.4);
+}
+
+.bcf-pdf-debug .bcf-chk-box {
+  outline: 1px dashed rgba(22, 163, 74, 0.45);
+}
