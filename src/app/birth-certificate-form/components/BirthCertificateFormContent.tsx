@@ -52,9 +52,16 @@ const headings: Record<Language, { title: string; subtitle: string }> = {
   },
 };
 
-export default function BirthCertificateFormContent({
+export default function BirthCertificateFormContent(props: BirthCertificateFormContentProps) {
+  const [formSession, setFormSession] = useState(0);
+  const remountForm = useCallback(() => setFormSession((s) => s + 1), []);
+  return <BirthCertificateFormInner key={formSession} {...props} remountForm={remountForm} />;
+}
+
+function BirthCertificateFormInner({
   kiosk = false,
-}: BirthCertificateFormContentProps) {
+  remountForm,
+}: BirthCertificateFormContentProps & { remountForm: () => void }) {
   const kioskLang = useLanguageOptional();
   const [localLanguage, setLocalLanguage] = useState<Language>('en');
   const language = kiosk ? kioskLang.language : localLanguage;
@@ -67,21 +74,18 @@ export default function BirthCertificateFormContent({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const methods = useForm<BirthFormData>({ mode: 'onChange', defaultValues: {} });
-  const { handleSubmit, trigger, getValues, reset } = methods;
+  const { handleSubmit, trigger, getValues } = methods;
   const formRef = useRef<HTMLFormElement>(null);
 
   const heading = headings[language];
 
   useEffect(() => setupFormVoiceOnFocus(formRef, language), [language]);
 
-  const { clearDraft } = useCertificateFormPersistence({
+  const { clearForm } = useCertificateFormPersistence({
     storageKey: BIRTH_CERTIFICATE_DRAFT_KEY,
     methods,
-    currentStep,
     setCurrentStep,
-    completedSteps,
     setCompletedSteps,
-    language,
   });
 
   const handleNext = useCallback(async () => {
@@ -137,12 +141,12 @@ export default function BirthCertificateFormContent({
   }, [getValues, language]);
 
   const handlePdfDownloaded = useCallback(() => {
-    clearDraft();
-    reset({});
-    setCurrentStep(0);
-    setCompletedSteps([]);
     setPreviewOpen(false);
     setAutoDownloadPdf(false);
+    setPreviewData({});
+    clearForm();
+    remountForm();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     toast.info(
       language === 'hi'
         ? 'फॉर्म खाली कर दिया गया — नया आवेदन भर सकते हैं'
@@ -150,7 +154,7 @@ export default function BirthCertificateFormContent({
           ? 'ફોર્મ ખાલી કર્યું — નવી અરજી ભરી શકો છો'
           : 'Form cleared — you can start a new application'
     );
-  }, [clearDraft, reset, language]);
+  }, [clearForm, remountForm, language]);
 
   const handlePreviewClose = useCallback(() => {
     setPreviewOpen(false);
@@ -158,13 +162,12 @@ export default function BirthCertificateFormContent({
   }, []);
 
   const handleReset = useCallback(() => {
-    clearDraft();
-    reset({});
-    setCurrentStep(0);
-    setCompletedSteps([]);
+    clearForm();
+    remountForm();
+    setPreviewData({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
     toast.info('Form has been reset.');
-  }, [clearDraft, reset]);
+  }, [clearForm, remountForm]);
 
   const renderSection = () => {
     const props = { language, methods };

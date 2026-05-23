@@ -126,22 +126,62 @@
 /* Address / multi-field rows: each label+value gets flexible space */
 .bcf-doc .bcf-addr-line .bcf-field-pair,
 .bcf-pdf-render .bcf-addr-line .bcf-field-pair {
-  flex: 1 1 150px;
-  min-width: 0;
+  display: inline-flex;
+  flex: 1 1 28%;
+  min-width: 120px;
   max-width: 100%;
   align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 4px 6px;
+}
+
+.bcf-doc .bcf-addr-line .bcf-field-pair__label,
+.bcf-pdf-render .bcf-addr-line .bcf-field-pair__label {
+  flex: 0 0 auto;
+  max-width: 42%;
+  padding-bottom: 2px;
+}
+
+.bcf-doc .bcf-addr-line .bcf-field-pair .bcf-field-box,
+.bcf-pdf-render .bcf-addr-line .bcf-field-pair .bcf-field-box {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
 }
 
 .bcf-doc .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-sm,
 .bcf-pdf-render .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-sm {
-  flex: 0 1 auto;
+  flex: 1 1 0;
   width: auto;
+  max-width: 100%;
+}
+
+/* In address rows, long house/PIN values must stay inside the field — no spill into neighbors */
+.bcf-doc .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-filled.bcf-line-sm,
+.bcf-pdf-render .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-filled.bcf-line-sm {
+  width: auto;
+  max-width: 100%;
+  min-width: 48px;
+  height: auto;
+  min-height: var(--bcf-field-height);
+  overflow: hidden;
+}
+
+.bcf-doc .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-filled.bcf-line-sm .bcf-field-box__value,
+.bcf-pdf-render .bcf-addr-line .bcf-field-pair .bcf-field-box.bcf-line-filled.bcf-line-sm .bcf-field-box__value {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: unset;
+  max-width: 100%;
 }
 
 .bcf-doc .bcf-addr-line .bcf-field-pair .bcf-field-box:not(.bcf-line-sm),
 .bcf-pdf-render .bcf-addr-line .bcf-field-pair .bcf-field-box:not(.bcf-line-sm) {
-  flex: 1 1 auto;
-  width: 100%;
+  flex: 1 1 0;
+  width: auto;
   max-width: 100%;
 }
 

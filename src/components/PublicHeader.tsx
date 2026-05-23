@@ -29,7 +29,7 @@ export default function PublicHeader() {
             </span>
             <Link
               href="/admin-login"
-              className="flex items-center gap-1 hover:text-accent transition-colors"
+              className="flex items-center gap-1 hover:text-accent transition-colors hidden"
             >
               <ShieldCheck size={11} />
               Staff Login

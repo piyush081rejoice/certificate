@@ -27,50 +27,52 @@ export default function BirthCertificatePreview({
 }: Props) {
   const [downloading, setDownloading] = React.useState(false);
   const autoDownloadStarted = useRef(false);
-  const isSubmitFlow = useRef(autoDownload);
 
-  useEffect(() => {
-    isSubmitFlow.current = autoDownload;
-  }, [autoDownload]);
-
-  const handleDownload = useCallback(async () => {
-    setDownloading(true);
-    try {
-      await downloadCertificatePdf('birth-certificate-doc', 'BNP-Birth-Certificate-Form-1', {
-        pageSelector: '.bcf-page',
-        captureScale: 2,
-        debug: process.env.NODE_ENV === 'development',
-        debugFields: process.env.NODE_ENV === 'development',
-      });
-      toast.success(
-        language === 'hi'
-          ? 'PDF डाउनलोड हो गया'
-          : language === 'gu'
-            ? 'PDF ડાઉનલોડ થયું'
-            : 'PDF downloaded successfully'
-      );
-      if (isSubmitFlow.current) {
-        onDownloaded?.();
+  const handleDownload = useCallback(
+    async (fromSubmitFlow = false) => {
+      setDownloading(true);
+      try {
+        await downloadCertificatePdf('birth-certificate-doc', 'BNP-Birth-Certificate-Form-1', {
+          pageSelector: '.bcf-page',
+          captureScale: 2,
+          debug: process.env.NODE_ENV === 'development',
+          debugFields: process.env.NODE_ENV === 'development',
+        });
+        toast.success(
+          language === 'hi'
+            ? 'PDF डाउनलोड हो गया'
+            : language === 'gu'
+              ? 'PDF ડાઉનલોડ થયું'
+              : 'PDF downloaded successfully'
+        );
+        if (fromSubmitFlow) {
+          onDownloaded?.();
+        }
+      } catch (err) {
+        console.error('PDF export failed:', err);
+        toast.error(
+          language === 'hi'
+            ? 'PDF बनाने में त्रुटि'
+            : language === 'gu'
+              ? 'PDF બનાવવામાં ભૂલ'
+              : 'Failed to generate PDF. Please try again.'
+        );
+      } finally {
+        setDownloading(false);
       }
-    } catch (err) {
-      console.error('PDF export failed:', err);
-      toast.error(
-        language === 'hi'
-          ? 'PDF बनाने में त्रुटि'
-          : language === 'gu'
-            ? 'PDF બનાવવામાં ભૂલ'
-            : 'Failed to generate PDF. Please try again.'
-      );
-    } finally {
-      setDownloading(false);
-    }
-  }, [language, onDownloaded]);
+    },
+    [language, onDownloaded]
+  );
 
   useEffect(() => {
-    if (!autoDownload || autoDownloadStarted.current) return;
+    if (!autoDownload) {
+      autoDownloadStarted.current = false;
+      return;
+    }
+    if (autoDownloadStarted.current) return;
     autoDownloadStarted.current = true;
     const timer = window.setTimeout(() => {
-      void handleDownload();
+      void handleDownload(true);
     }, 450);
     return () => window.clearTimeout(timer);
   }, [autoDownload, handleDownload]);
@@ -93,7 +95,7 @@ export default function BirthCertificatePreview({
         </p>
         <button
           type="button"
-          onClick={handleDownload}
+          onClick={() => void handleDownload(autoDownload)}
           disabled={downloading}
           className="btn-primary text-sm py-2"
         >

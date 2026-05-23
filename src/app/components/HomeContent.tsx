@@ -159,7 +159,7 @@ export default function HomeContent() {
           </Link>
           <Link
             href="/admin-login"
-            className="text-sm text-muted-foreground hover:text-primary transition-colors font-500 inline-flex items-center gap-1"
+            className="text-sm text-muted-foreground hover:text-primary transition-colors font-500 inline-flex items-center gap-1 hidden"
           >
             <ShieldCheck size={14} />
             Admin Panel — Staff Login

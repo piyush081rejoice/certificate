@@ -13,15 +13,24 @@ import { contentMaxWidthPx, wrapText } from '@/lib/pdf/textLayout';
 import { digits, parseDateParts, parseTimeParts } from './certificate-utils';
 
 /** Short boxes (PIN, ward) stay one line; longer values wrap inside their slot */
-const FLEX_WRAP_MIN_CHARS = 18;
+const FLEX_WRAP_MIN_CHARS = 14;
+/** PIN / ward-style compact fields stay single-line only below this length */
+const COMPACT_FIELD_MAX_CHARS = 12;
 
 function isCompactField(className: string): boolean {
   return /\bbcf-line-sm\b/.test(className);
 }
 
 function useFlexibleWrap(text: string, multiline: boolean, className: string): boolean {
-  if (!text || isCompactField(className)) return false;
-  return multiline || text.length >= FLEX_WRAP_MIN_CHARS;
+  if (!text) return false;
+  if (multiline) return true;
+  const long = text.length >= FLEX_WRAP_MIN_CHARS;
+  if (isCompactField(className) && text.length <= COMPACT_FIELD_MAX_CHARS) return false;
+  return long;
+}
+
+export function needsAddressWrap(value?: string, maxSingleLine = 14): boolean {
+  return (value?.trim().length ?? 0) > maxSingleLine;
 }
 
 export function Line({

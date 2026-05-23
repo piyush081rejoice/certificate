@@ -25,12 +25,17 @@ import {
   Mobile,
   EmailLine,
   NameFields,
+  needsAddressWrap,
 } from './field-components';
 import './birth-certificate-form.css';
 import './birth-certificate-pdf.css';
 
 /** Official layout: Gujarati address rows, then English title + rows */
 function AddressSection({ addr, enTitle }: { addr: AddressValues; enTitle: string }) {
+  const wrapHouse = needsAddressWrap(addr.houseNo);
+  const wrapLocality = needsAddressWrap(addr.locality, 24);
+  const wrapTown = needsAddressWrap(addr.town, 22);
+
   return (
     <>
       <div className="bcf-addr-gu-block">
@@ -39,12 +44,13 @@ function AddressSection({ addr, enTitle }: { addr: AddressValues; enTitle: strin
             label={<span className="bcf-lbl bcf-lbl-gu">ઘર નં.</span>}
             value={addr.houseNo}
             lineClass="bcf-line-sm"
+            multiline={wrapHouse}
           />
           <FieldPair
             label={<span className="bcf-lbl bcf-lbl-gu">વિસ્તાર:</span>}
             value={addr.locality}
             lineClass="bcf-line-md"
-            multiline={(addr.locality?.length ?? 0) > 28}
+            multiline={wrapLocality}
           />
           <FieldPair
             label={<span className="bcf-lbl bcf-lbl-gu">વોર્ડ નં. (જો હોય)</span>}
@@ -57,6 +63,7 @@ function AddressSection({ addr, enTitle }: { addr: AddressValues; enTitle: strin
             label={<span className="bcf-lbl bcf-lbl-gu">શહેર/ગામ:</span>}
             value={addr.town}
             lineClass="bcf-line-md"
+            multiline={wrapTown}
           />
           <FieldPair
             label={<span className="bcf-lbl bcf-lbl-gu">તાલુકો:</span>}
@@ -85,17 +92,17 @@ function AddressSection({ addr, enTitle }: { addr: AddressValues; enTitle: strin
       <div className="bcf-addr-en-title">{enTitle}</div>
       <div className="bcf-addr-en-block">
         <div className="bcf-addr-line">
-          <FieldPair label="House No." value={addr.houseNo} lineClass="bcf-line-sm" />
+          <FieldPair label="House No." value={addr.houseNo} lineClass="bcf-line-sm" multiline={wrapHouse} />
           <FieldPair
             label="Locality:"
             value={addr.locality}
             lineClass="bcf-line-md"
-            multiline={(addr.locality?.length ?? 0) > 28}
+            multiline={wrapLocality}
           />
           <FieldPair label="Ward No.:" value={addr.wardNo} lineClass="bcf-line-sm" />
         </div>
         <div className="bcf-addr-line">
-          <FieldPair label="Town/Village:" value={addr.town} lineClass="bcf-line-md" />
+          <FieldPair label="Town/Village:" value={addr.town} lineClass="bcf-line-md" multiline={wrapTown} />
           <FieldPair label="Sub-dist.:" value={addr.subDist} lineClass="bcf-line-md" />
           <FieldPair label="District:" value={addr.district} lineClass="bcf-line-md" />
         </div>

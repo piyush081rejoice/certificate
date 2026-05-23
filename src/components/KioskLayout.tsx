@@ -2,19 +2,36 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Maximize2, Minimize2, Home, Heart, FileText } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Maximize2, Minimize2, Home, Heart, FileText, LogOut } from 'lucide-react';
 import AppLogo from '@/components/ui/AppLogo';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import { LanguageProvider, useLanguage } from '@/contexts/LanguageContext';
 import { useKioskInactivity } from '@/hooks/useKioskInactivity';
 
-const kioskNav: Record<string, { home: string; birth: string; death: string }> = {
-  en: { home: 'Kiosk Home', birth: 'Birth Certificate', death: 'Death Certificate' },
-  hi: { home: 'कियोस्क होम', birth: 'जन्म प्रमाण पत्र', death: 'मृत्यु प्रमाण पत्र' },
-  gu: { home: 'કિયોસ્ક હોમ', birth: 'જન્મ પ્રમાણ પત્ર', death: 'મૃત્યુ પ્રમાણ પત્ર' },
+const kioskNav: Record<string, { home: string; birth: string; death: string; exit: string }> = {
+  en: {
+    home: 'Kiosk Home',
+    birth: 'Birth Certificate',
+    death: 'Death Certificate',
+    exit: 'Exit Kiosk Mode',
+  },
+  hi: {
+    home: 'कियोस्क होम',
+    birth: 'जन्म प्रमाण पत्र',
+    death: 'मृत्यु प्रमाण पत्र',
+    exit: 'कियोस्क मोड बंद करें',
+  },
+  gu: {
+    home: 'કિયોસ્ક હોમ',
+    birth: 'જન્મ પ્રમાણ પત્ર',
+    death: 'મૃત્યુ પ્રમાણ પત્ર',
+    exit: 'કિયોસ્ક મોડ બંધ કરો',
+  },
 };
 
 function KioskLayoutInner({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const { language, setLanguage } = useLanguage();
   const [fullscreen, setFullscreen] = useState(false);
   const labels = kioskNav[language];
@@ -30,6 +47,17 @@ function KioskLayoutInner({ children }: { children: React.ReactNode }) {
       setFullscreen(false);
     }
   }, []);
+
+  const exitKioskMode = useCallback(async () => {
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        /* ignore */
+      }
+    }
+    router.push('/');
+  }, [router]);
 
   useEffect(() => {
     const onFsChange = () => setFullscreen(!!document.fullscreenElement);
@@ -52,6 +80,15 @@ function KioskLayoutInner({ children }: { children: React.ReactNode }) {
           </Link>
           <div className="flex flex-wrap items-center gap-3">
             <LanguageSwitcher value={language} onChange={setLanguage} />
+            <button
+              type="button"
+              onClick={exitKioskMode}
+              className="btn-secondary text-base py-3 px-4 gap-2 border-white/30"
+              aria-label={labels.exit}
+            >
+              <LogOut size={20} />
+              {labels.exit}
+            </button>
             <button
               type="button"
               onClick={toggleFullscreen}
